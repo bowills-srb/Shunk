@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shunk Gulley Oyster Bar - Award-winning casual dining, seafood, and oyster bar on 30A in South Walton, Florida. Best outdoor dining and sports viewing destination.">
+    <title>Shunk Gulley Oyster Bar | Award-Winning Restaurant on 30A</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color palette with WCAG AA compliant contrast ratios */
+            --primary-color: #0A4D68;
+            --secondary-color: #088395;
+            --accent-color: #05BFDB;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+            --bg-dark: #2c3e50;
+            --border-color: #ddd;
+            --focus-color: #ff6b35;
+            
+            /* Typography */
+            --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --font-heading: Georgia, 'Times New Roman', serif;
+        }
+
+        /* Skip to main content link - for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--focus-color);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* Focus visible for all interactive elements */
+        *:focus {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        /* Header Styles */
+        .site-header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-logo h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        /* Navigation */
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: background-color 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus {
+            background-color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-color);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background-color: var(--text-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border-color: var(--text-light);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        section h2 {
+            font-family: var(--font-heading);
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        section h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--secondary-color);
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Awards Grid */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .award-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .award-card:hover,
+        .award-card:focus-within {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .award-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact-bg {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-card h3 {
+            color: var(--accent-color);
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: var(--text-light);
+        }
+
+        .contact-card a {
+            text-decoration: underline;
+        }
+
+        .contact-card a:hover,
+        .contact-card a:focus {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Accessibility Features */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .skip-link,
+            .site-header,
+            .site-footer,
+            .btn {
+                display: none;
+            }
+
+            body {
+                color: black;
+                background: white;
+            }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-color: #000080;
+                --secondary-color: #0000CD;
+                --accent-color: #FFD700;
+            }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for keyboard navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="header-container">
+            <div class="site-logo">
+                <h1>Shunk Gulley Oyster Bar</h1>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#awards">Awards</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+            <h2 id="hero-heading">Welcome to 30A's Premier Oyster Bar</h2>
+            <p>It's more than a restaurant, it's 30A's go-to spot for exceptional seafood, oysters, and unforgettable dining experiences.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#menu" class="btn">View Menu</a>
+                <a href="#contact" class="btn btn-secondary">Visit Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        
+        <!-- About Section -->
+        <section id="about" aria-labelledby="about-heading">
+            <div class="container">
+                <h2 id="about-heading">About Shunk Gulley</h2>
+                <p class="section-intro">Experience the heart of 30A dining at Shunk Gulley Oyster Bar, where fresh seafood meets Southern hospitality in South Walton, Florida.</p>
+                
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3>Our Vision</h3>
+                        <p>To be the premier destination on 30A for fresh oysters, exceptional seafood, and memorable dining experiences. We're committed to serving the highest quality food in a welcoming, family-friendly atmosphere that celebrates coastal Florida living.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <h3>Our Passion</h3>
+                        <p>We're passionate about supporting local fishermen and sustainable seafood practices. Every oyster we serve tells a story of our commitment to quality, freshness, and environmental stewardship. Our team takes pride in creating dishes that showcase the best of Gulf Coast cuisine.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <h3>Community Commitment</h3>
+                        <p>Shunk Gulley supports the CBA O.Y.S.T.E.R. Program, offering guests the opportunity to personalize an oyster shell for a $5 donation. These shells become building blocks for new oyster reef habitats—good for the environment and your plate.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards Section -->
+        <section id="awards" aria-labelledby="awards-heading" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h2 id="awards-heading">Awards & Recognition</h2>
+                <p class="section-intro">We're honored to be recognized by our community and visitors from around the world.</p>
+                
+                <div class="awards-grid">
+                    <article class="award-card">
+                        <h3>Perfect In South Walton Award</h3>
+                        <p><strong>Winner:</strong> Best Casual Dining (4 consecutive years) & Best Event - Shunk Gulley Oyster Fest</p>
+                        <p>Thank you to all the locals who voted for us. This award means the world to our team!</p>
+                    </article>
+
+                    <article class="award-card">
+                        <h3>Best in Destin</h3>
+                        <p><strong>Winner:</strong> Best Bar & Best Oysters in the Destin area</p>
+                        <p>We're grateful for the recognition from our amazing community in Destin.</p>
+                    </article>
+
+                    <article class="award-card">
+                        <h3>Six 30A Hot Spot Awards</h3>
+                        <p><strong>Winner in 6 Categories:</strong></p>
+                        <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                            <li>Best Casual Dining</li>
+                            <li>Best Seafood</li>
+                            <li>Best Oyster Bar</li>
+                            <li>Best Outdoor Dining</li>
+                            <li>Best Chef</li>
+                            <li>Best Place to Watch the Game</li>
+                        </ul>
+                    </article>
+
+                    <article class="award-card">
+                        <h3>2024 Tripadvisor Travelers' Choice Award</h3>
+                        <p><strong>Top 10% of Restaurants Worldwide</strong></p>
+                        <p>Recognized by travelers from around the globe who voted on Tripadvisor. Thank you to everyone who shared their experience!</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" aria-labelledby="menu-heading">
+            <div class="container">
+                <h2 id="menu-heading">Our Menu</h2>
+                <p class="section-intro">From fresh-shucked oysters to Gulf Coast favorites, discover the flavors that have made us a 30A legend.</p>
+                
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3>Fresh Oysters</h3>
+                        <p>Our signature oysters are sourced daily from the finest Gulf waters. Served raw, steamed, baked, or fried—each preparation showcases the natural sweetness and brininess that oyster lovers crave.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <h3>Gulf Seafood</h3>
+                        <p>Enjoy the freshest catches including grouper, snapper, shrimp, and crab prepared to perfection. Our chefs work with local fishermen to bring you sustainable seafood at its finest.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <h3>Coastal Favorites</h3>
+                        <p>Beyond seafood, we offer po' boys, burgers, salads, and Southern-inspired appetizers. Full bar with craft cocktails, local beers, and an extensive wine list.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p><strong>Note:</strong> For our complete menu with current offerings and prices, please call us at <a href="tel:+18502675300" style="color: var(--secondary-color);">(850) 267-5300</a> or visit us in person.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" aria-labelledby="gallery-heading" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h2 id="gallery-heading">Gallery</h2>
+                <p class="section-intro">Take a visual tour of Shunk Gulley—from our mouthwatering dishes to our inviting atmosphere and happy guests.</p>
+                
+                <div style="background: white; padding: 3rem; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <p style="font-size: 1.1rem; margin-bottom: 1rem;">Explore our photo gallery to see what makes Shunk Gulley special.</p>
+                    <p style="margin-bottom: 1.5rem;">View fresh oysters being shucked, beautifully plated dishes, outdoor dining areas, live events, and the vibrant atmosphere that has made us a 30A favorite.</p>
+                    <p><em>Gallery images will be loaded here with proper alt text descriptions for each photo.</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-bg" aria-labelledby="contact-heading">
+            <div class="container">
+                <h2 id="contact-heading" style="color: var(--text-light);">Visit Us</h2>
+                <p class="section-intro" style="color: var(--text-light);">Join us on 30A for the freshest oysters and best seafood dining experience in South Walton.</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <h3>Location</h3>
+                        <address style="font-style: normal;">
+                            Shunk Gulley Oyster Bar<br>
+                            Highway 30A<br>
+                            South Walton, Florida
+                        </address>
+                        <p style="margin-top: 1rem;">
+                            <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Shunk Gulley on Google Maps (opens in new window)">Get Directions</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>Hours</h3>
+                        <p>Please call us for current operating hours:</p>
+                        <p style="margin-top: 0.5rem;">
+                            <a href="tel:+18502675300" style="font-size: 1.25rem; font-weight: bold;">(850) 267-5300</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>Reservations</h3>
+                        <p>For large parties and special events, please call ahead to ensure we can accommodate your group.</p>
+                        <p style="margin-top: 1rem;">
+                            <a href="tel:+18502675300" class="btn" style="background-color: var(--accent-color); color: var(--text-dark);">Call to Reserve</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-content">
+            <nav aria-label="Footer navigation">
+                <ul class="footer-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#awards">Awards</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#accessibility">Accessibility</a></li>
+                </ul>
+            </nav>
+            
+            <p style="margin-top: 1rem;">&copy; 2025 Shunk Gulley Oyster Bar. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Shunk Gulley Oyster Bar | Highway 30A | South Walton, Florida</p>
+            
+            <!-- Accessibility Statement -->
+            <div id="accessibility" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); max-width: 800px; margin-left: auto; margin-right: auto;">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Accessibility Statement</h2>
+                <p style="font-size: 0.95rem; text-align: left;">
+                    Shunk Gulley Oyster Bar is committed to ensuring digital accessibility for all visitors, including people with disabilities. We continually work to improve the user experience and apply relevant accessibility standards to meet WCAG 2.1 Level AA guidelines.
+                </p>
+                <p style="font-size: 0.95rem; margin-top: 0.75rem; text-align: left;">
+                    <strong>Accessibility Features:</strong> This website includes semantic HTML structure, keyboard navigation support, screen reader compatibility, sufficient color contrast ratios, descriptive link text, alternative text for images, and responsive design for all devices.
+                </p>
+                <p style="font-size: 0.95rem; margin-top: 0.75rem; text-align: left;">
+                    If you experience any difficulty accessing our website, please contact us at <a href="tel:+18502675300" style="color: var(--accent-color);">(850) 267-5300</a> and we'll be happy to assist you.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
